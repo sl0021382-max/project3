@@ -1,0 +1,650 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>좀비 아포칼립스 성격 테스트</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:#000;
+    color:#f2f2f2;
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    overflow:hidden;
+    position:relative;
+}
+
+body::before{
+    content:'';
+    position:fixed;
+    inset:0;
+    background:
+    radial-gradient(circle at center,
+    rgba(120,0,0,0.35),
+    transparent 70%);
+    animation:bloodPulse 4s infinite;
+    pointer-events:none;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    inset:0;
+    background-image:
+    repeating-linear-gradient(
+        0deg,
+        rgba(255,255,255,0.03) 0px,
+        rgba(255,255,255,0.03) 1px,
+        transparent 1px,
+        transparent 3px
+    );
+    opacity:0.15;
+    animation:staticMove 0.2s infinite;
+    pointer-events:none;
+}
+
+@keyframes bloodPulse{
+    0%,100%{
+        opacity:0.6;
+        filter:blur(0px);
+    }
+    50%{
+        opacity:1;
+        filter:blur(3px);
+    }
+}
+
+@keyframes staticMove{
+    0%{transform:translate(0,0);}
+    25%{transform:translate(-2px,1px);}
+    50%{transform:translate(2px,-1px);}
+    75%{transform:translate(-1px,-2px);}
+    100%{transform:translate(0,0);}
+}
+
+.container{
+    width:90%;
+    max-width:760px;
+    background:rgba(8,8,8,0.95);
+    border:2px solid #6e0000;
+    border-radius:20px;
+    padding:40px;
+    position:relative;
+    overflow:hidden;
+    box-shadow:
+    0 0 25px rgba(255,0,0,0.25),
+    inset 0 0 60px rgba(255,0,0,0.07);
+}
+
+.container::before{
+    content:'';
+    position:absolute;
+    top:-40px;
+    left:0;
+    width:100%;
+    height:100px;
+    background:
+    radial-gradient(circle at 10% 20%, #6a0000 0 20px, transparent 23px),
+    radial-gradient(circle at 25% 10%, #8b0000 0 28px, transparent 30px),
+    radial-gradient(circle at 40% 20%, #4d0000 0 22px, transparent 24px),
+    radial-gradient(circle at 60% 15%, #7a0000 0 26px, transparent 28px),
+    radial-gradient(circle at 80% 20%, #5a0000 0 20px, transparent 22px);
+    opacity:0.95;
+}
+
+.container::after{
+    content:'';
+    position:absolute;
+    right:-40px;
+    bottom:-40px;
+    width:180px;
+    height:180px;
+    background:
+    radial-gradient(circle,#ff0000 0 8px,#000 10px,#1a0000 30px,transparent 70px);
+    opacity:0.25;
+    filter:blur(1px);
+    animation:eyeMove 5s infinite;
+}
+
+@keyframes eyeMove{
+    0%,100%{
+        transform:translate(0,0);
+    }
+    50%{
+        transform:translate(-15px,-8px);
+    }
+}
+
+h1{
+    text-align:center;
+    font-size:3rem;
+    margin-bottom:25px;
+    color:#ff2a2a;
+    letter-spacing:3px;
+    text-shadow:
+    0 0 8px red,
+    0 0 18px rgba(255,0,0,0.7);
+    animation:titleGlitch 2s infinite;
+}
+
+@keyframes titleGlitch{
+    0%,100%{
+        transform:translate(0);
+    }
+    20%{
+        transform:translate(-2px,1px);
+    }
+    40%{
+        transform:translate(2px,-1px);
+    }
+    60%{
+        transform:translate(-1px,2px);
+    }
+}
+
+.progress-wrap{
+    width:100%;
+    height:12px;
+    background:#111;
+    border-radius:30px;
+    overflow:hidden;
+    margin-bottom:35px;
+    border:1px solid #390000;
+}
+
+.progress{
+    height:100%;
+    width:0%;
+    background:
+    linear-gradient(90deg,#3b0000,#ff0000);
+    box-shadow:
+    0 0 12px red;
+    transition:0.3s;
+}
+
+.screen{
+    display:none;
+}
+
+.screen.active{
+    display:block;
+}
+
+.question{
+    font-size:1.45rem;
+    line-height:1.7;
+    margin-bottom:30px;
+    color:#f5f5f5;
+    text-shadow:0 0 5px rgba(255,0,0,0.2);
+    animation:textShake 6s infinite;
+}
+
+@keyframes textShake{
+    0%,100%{
+        transform:translate(0);
+    }
+    97%{
+        transform:translate(0);
+    }
+    98%{
+        transform:translate(-2px,1px);
+    }
+    99%{
+        transform:translate(2px,-1px);
+    }
+}
+
+.answers{
+    display:flex;
+    flex-direction:column;
+    gap:18px;
+}
+
+button{
+    background:#111;
+    border:1px solid #500000;
+    color:#eee;
+    padding:18px;
+    border-radius:14px;
+    cursor:pointer;
+    font-size:1rem;
+    transition:0.2s;
+    position:relative;
+    overflow:hidden;
+}
+
+button::before{
+    content:'';
+    position:absolute;
+    inset:0;
+    background:
+    linear-gradient(
+        120deg,
+        transparent,
+        rgba(255,0,0,0.12),
+        transparent
+    );
+    transform:translateX(-100%);
+}
+
+button:hover::before{
+    transform:translateX(100%);
+    transition:0.6s;
+}
+
+button:hover{
+    background:#260000;
+    border-color:#ff0000;
+    transform:translateY(-2px) scale(1.01);
+    box-shadow:
+    0 0 15px rgba(255,0,0,0.45);
+}
+
+button.glitch{
+    animation:glitch 0.22s;
+}
+
+@keyframes glitch{
+    0%{
+        transform:translate(0);
+        filter:blur(0);
+    }
+    20%{
+        transform:translate(-5px,2px);
+    }
+    40%{
+        transform:translate(5px,-2px);
+        filter:blur(1px);
+    }
+    60%{
+        transform:translate(-3px,3px);
+    }
+    100%{
+        transform:translate(0);
+        filter:blur(0);
+    }
+}
+
+.start-btn,
+.restart-btn{
+    width:100%;
+    background:#650000;
+    border:1px solid #ff0000;
+    font-weight:bold;
+}
+
+.start-btn:hover,
+.restart-btn:hover{
+    background:#a30000;
+}
+
+.result-title{
+    text-align:center;
+    font-size:2.5rem;
+    margin-bottom:20px;
+    color:#ff2e2e;
+    text-shadow:
+    0 0 10px red;
+    animation:resultGlow 2s infinite;
+}
+
+@keyframes resultGlow{
+    0%,100%{
+        text-shadow:
+        0 0 8px red;
+    }
+    50%{
+        text-shadow:
+        0 0 18px red,
+        0 0 30px darkred;
+    }
+}
+
+.result-desc{
+    text-align:center;
+    line-height:1.9;
+    color:#d8d8d8;
+    margin-bottom:30px;
+}
+
+.small{
+    text-align:center;
+    margin-top:18px;
+    opacity:0.7;
+    font-size:0.9rem;
+    color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<div class="progress-wrap">
+<div class="progress" id="progress"></div>
+</div>
+
+<div class="screen active" id="startScreen">
+
+<h1>🧟 좀비 아포칼립스 성격 테스트</h1>
+
+<p style="line-height:1.9;text-align:center;">
+좀비 사태 발생.<br>
+당신은 극한의 상황 속에서 어떤 선택을 하게 될까?
+</p>
+
+<button class="start-btn" onclick="startTest()">
+테스트 시작하기
+</button>
+
+<div class="small">
+새로고침해도 진행 상황 저장됨
+</div>
+
+</div>
+
+<div class="screen" id="questionScreen">
+<div class="question" id="questionText"></div>
+<div class="answers" id="answers"></div>
+</div>
+
+<div class="screen" id="resultScreen">
+<div class="result-title" id="resultTitle"></div>
+<div class="result-desc" id="resultDesc"></div>
+
+<button class="restart-btn" onclick="restartTest()">
+다시하기
+</button>
+</div>
+
+</div>
+
+<script>
+const questions = [
+{
+q:"좀비 사태 첫날, 당신의 행동은?",
+a:[
+{text:"일단 상황을 지켜본다",type:"npc"},
+{text:"무기부터 찾는다",type:"fighter"},
+{text:"식량과 생필품을 챙긴다",type:"greedy"}
+]
+},
+
+{
+q:"팀원이 좀비에게 물렸다.",
+a:[
+{text:"끝까지 데리고 간다",type:"leader"},
+{text:"냉정하게 격리한다",type:"traitor"},
+{text:"상태를 관찰하며 연구한다",type:"scientist"}
+]
+},
+
+{
+q:"안전기지에 도착했다.",
+a:[
+{text:"식량을 확보한다",type:"greedy"},
+{text:"사람들을 통제한다",type:"villain"},
+{text:"조용한 장소부터 찾는다",type:"npc"}
+]
+},
+
+{
+q:"밤에 이상한 소리가 들린다.",
+a:[
+{text:"직접 확인하러 간다",type:"dead"},
+{text:"다른 사람과 함께 움직인다",type:"leader"},
+{text:"위험을 피하며 기다린다",type:"npc"}
+]
+},
+
+{
+q:"누군가 식량을 훔쳤다.",
+a:[
+{text:"범인을 찾는다",type:"leader"},
+{text:"일단 내 생존부터 챙긴다",type:"traitor"},
+{text:"남은 식량을 계산한다",type:"greedy"}
+]
+},
+
+{
+q:"마지막 구조 헬기가 도착했다.",
+a:[
+{text:"다른 사람부터 태운다",type:"leader"},
+{text:"살기 위해 먼저 올라탄다",type:"villain"},
+{text:"긴장을 풀려고 농담한다",type:"troll"}
+]
+}
+];
+
+const results = {
+
+fighter:{
+title:"🪓 전투형 생존자",
+desc:"위험한 상황에서도 가장 먼저 움직이는 타입입니다. 두려움보다 행동이 앞서며, 위기 상황에서 강한 추진력을 보입니다."
+},
+
+leader:{
+title:"👑 리더형 생존자",
+desc:"사람들을 모으고 방향을 제시하는 타입입니다. 극한 상황에서도 책임감을 잃지 않으며 주변 사람들에게 신뢰를 줍니다."
+},
+
+npc:{
+title:"👻 NPC형",
+desc:"위험을 피하며 조용히 생존하는 현실형입니다. 눈에 띄지는 않지만 위기 상황에서 가장 오래 살아남는 타입입니다."
+},
+
+villain:{
+title:"🩸 흑막형",
+desc:"목적을 위해 냉정한 선택을 하는 전략형입니다. 감정보다 생존과 효율을 우선하며, 필요하다면 과감한 결단도 내립니다."
+},
+
+traitor:{
+title:"🐀 배신자형",
+desc:"생존 본능이 강한 개인주의형입니다. 위험한 상황에서는 자신을 가장 먼저 지키려는 성향이 강합니다."
+},
+
+scientist:{
+title:"🧪 연구자형",
+desc:"공포 속에서도 상황을 분석하려는 타입입니다. 감정보다 원인과 해결 방법에 더 집중하는 성향을 가지고 있습니다."
+},
+
+greedy:{
+title:"🍗 생존집착형",
+desc:"현실적인 생존 감각이 뛰어난 타입입니다. 식량과 자원을 확보하는 능력이 뛰어나며 위기 대응이 빠릅니다."
+},
+
+dead:{
+title:"💀 희생양형",
+desc:"위험을 두려워하지 않지만 지나친 호기심 때문에 위험에 쉽게 노출되는 타입입니다."
+},
+
+troll:{
+title:"🤡 트롤형",
+desc:"극한 상황에서도 긴장을 풀려는 분위기 전환형입니다. 위험 속에서도 유머를 잃지 않아 주변 사람들을 놀라게 합니다."
+}
+
+};
+
+let current = 0;
+
+let scores = {
+fighter:0,
+leader:0,
+npc:0,
+villain:0,
+traitor:0,
+scientist:0,
+greedy:0,
+dead:0,
+troll:0
+};
+
+function saveData(){
+localStorage.setItem("zombieMemeSave",JSON.stringify({
+current,
+scores
+}));
+}
+
+function loadData(){
+
+const data = JSON.parse(localStorage.getItem("zombieMemeSave"));
+
+if(data){
+
+current = data.current;
+scores = data.scores;
+
+if(current >= questions.length){
+showResult();
+}
+else if(current > 0){
+
+document.getElementById("startScreen").classList.remove("active");
+document.getElementById("questionScreen").classList.add("active");
+
+showQuestion();
+}
+}
+}
+
+function startTest(){
+
+current = 0;
+
+scores = {
+fighter:0,
+leader:0,
+npc:0,
+villain:0,
+traitor:0,
+scientist:0,
+greedy:0,
+dead:0,
+troll:0
+};
+
+document.getElementById("startScreen").classList.remove("active");
+document.getElementById("questionScreen").classList.add("active");
+
+showQuestion();
+
+saveData();
+}
+
+function showQuestion(){
+
+updateProgress();
+
+const q = questions[current];
+
+document.getElementById("questionText").innerText =
+(current+1)+". "+q.q;
+
+const answers = document.getElementById("answers");
+
+answers.innerHTML = "";
+
+q.a.forEach(answer=>{
+
+const btn = document.createElement("button");
+
+btn.innerText = answer.text;
+
+btn.onclick = ()=>{
+
+btn.classList.add("glitch");
+
+setTimeout(()=>{
+
+scores[answer.type]++;
+
+current++;
+
+saveData();
+
+if(current < questions.length){
+showQuestion();
+}
+else{
+showResult();
+}
+
+},180);
+
+};
+
+answers.appendChild(btn);
+
+});
+
+}
+
+function updateProgress(){
+
+let percent = (current/questions.length)*100;
+
+document.getElementById("progress").style.width =
+percent+"%";
+}
+
+function showResult(){
+
+document.getElementById("questionScreen").classList.remove("active");
+document.getElementById("resultScreen").classList.add("active");
+
+updateProgress();
+
+let maxType = Object.keys(scores).reduce((a,b)=>
+scores[a] > scores[b] ? a : b
+);
+
+document.getElementById("resultTitle").innerText =
+results[maxType].title;
+
+document.getElementById("resultDesc").innerText =
+results[maxType].desc;
+}
+
+function restartTest(){
+
+localStorage.removeItem("zombieMemeSave");
+
+current = 0;
+
+scores = {
+fighter:0,
+leader:0,
+npc:0,
+villain:0,
+traitor:0,
+scientist:0,
+greedy:0,
+dead:0,
+troll:0
+};
+
+document.getElementById("resultScreen").classList.remove("active");
+document.getElementById("questionScreen").classList.remove("active");
+document.getElementById("startScreen").classList.add("active");
+
+document.getElementById("progress").style.width = "0%";
+}
+
+loadData();
+</script>
+
+</body>
+</html>
